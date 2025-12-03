@@ -1,0 +1,29 @@
+apiVersion: apiextensions.crossplane.io/v2
+kind: CompositeResourceDefinition
+metadata:
+  name: examples.example.upbound.io
+spec:
+  group: example.upbound.io
+  names:
+    categories:
+    - crossplane
+    kind: Example
+    plural: examples
+  scope: Namespaced
+  versions:
+  - name: v1alpha1
+    referenceable: true
+    schema:
+      openAPIV3Schema:
+        description: Example is the Schema for the Example API.
+        properties:
+          spec:
+            description: ExampleSpec defines the desired state of Example.
+            type: object
+          status:
+            description: ExampleStatus defines the observed state of Example.
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
